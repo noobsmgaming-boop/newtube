@@ -5,9 +5,11 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.SurfaceTexture;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -23,6 +25,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+
+import eightbitlab.com.blurview.BlurView;
+import eightbitlab.com.blurview.RenderScriptBlur;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -155,6 +160,7 @@ public class MobileBrowseActivity extends MobileActivity
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
     private BottomNavigationView mBottomNav;
+    private BlurView mBottomNavBlur;
     // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
     private View mYouPanel;
     private LinearLayout mYouRows;
@@ -261,6 +267,7 @@ public class MobileBrowseActivity extends MobileActivity
         bindViews();
         setupContentGrid();
         setupBottomNav();
+        setupLiveGlassBlur();
         setupYouPanel();
         setupErrorAction();
         setupSearchButton();
@@ -300,6 +307,7 @@ public class MobileBrowseActivity extends MobileActivity
         mFeedSkeleton = findViewById(R.id.mobile_feed_skeleton);
         setupSwipeRefresh();
         mBottomNav = findViewById(R.id.mobile_bottom_nav);
+        mBottomNavBlur = findViewById(R.id.mobile_bottom_nav_blur);
         mYouPanel = findViewById(R.id.mobile_you_panel);
         mYouRows = findViewById(R.id.mobile_you_rows);
         mYouAccountText = findViewById(R.id.mobile_you_account_text);
@@ -937,6 +945,22 @@ public class MobileBrowseActivity extends MobileActivity
         startActivity(com.newtube.mobile.ui.settings.MobileSettingsActivity.intent(this, null));
     }
 
+    /** Configure a real-time blur of the feed behind the bottom navigation glass. */
+    private void setupLiveGlassBlur() {
+        if (mBottomNavBlur == null || Build.VERSION.SDK_INT < 24) {
+            return;
+        }
+        View root = findViewById(R.id.mobile_browse_root);
+        Drawable windowBackground = getWindow().getDecorView().getBackground();
+        if (windowBackground == null) {
+            windowBackground = new ColorDrawable(Color.rgb(12, 12, 16));
+        }
+        mBottomNavBlur.setupWith((ViewGroup) root, new RenderScriptBlur(this))
+                .setFrameClearDrawable(windowBackground)
+                .setBlurRadius(18f)
+                .setOverlayColor(Color.argb(132, 12, 12, 18));
+    }
+
     private void setupBottomNav() {
         mBottomNav.setOnItemSelectedListener(item -> {
             if (!mSuppressNavCallback) {
@@ -1007,13 +1031,30 @@ public class MobileBrowseActivity extends MobileActivity
         rebuildYouRows();
         updateAccountRow();
         mContentSwipe.setRefreshing(false);
+        mYouPanel.animate().cancel();
         mYouPanel.setVisibility(View.VISIBLE);
+        mYouPanel.setAlpha(0f);
+        mYouPanel.setTranslationY(14f);
+        mYouPanel.animate().alpha(1f).translationY(0f)
+                .setDuration(Motion.ENTER_MS)
+                .setInterpolator(Motion.EMPHASIZED_DECELERATE)
+                .withLayer().start();
         onYouPanelToggled();
     }
 
     private void hideYouPanel() {
         mYouShowing = false;
-        mYouPanel.setVisibility(View.GONE);
+        mYouPanel.animate().cancel();
+        mYouPanel.animate().alpha(0f).translationY(10f)
+                .setDuration(Motion.EXIT_MS)
+                .setInterpolator(Motion.EMPHASIZED_ACCELERATE)
+                .withEndAction(() -> {
+                    if (!mYouShowing) {
+                        mYouPanel.setVisibility(View.GONE);
+                        mYouPanel.setAlpha(1f);
+                        mYouPanel.setTranslationY(0f);
+                    }
+                }).withLayer().start();
         onYouPanelToggled();
     }
 
