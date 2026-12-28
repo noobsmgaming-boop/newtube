@@ -1109,6 +1109,11 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         addYouDivider();
+        addYouRow(0, "Your Music", () -> {
+            Intent musicIntent = new Intent(this,
+                    com.newtube.mobile.ui.music.MusicLibraryActivity.class);
+            startActivity(musicIntent);
+        });
         addYouRow(R.drawable.ic_mobile_settings, getString(R.string.header_settings),
                 this::openSettings);
     }
