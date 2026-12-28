@@ -21,8 +21,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
           tools:ignore="MissingLeanbackLauncher,UnsupportedTvHardware">
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <uses-feature
         android:name="android.software.leanback"
@@ -306,14 +304,6 @@
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
-            android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
-
-        <!-- YTPro: first native local music-library screen (MediaStore-backed). -->
-        <activity
-            android:name="com.newtube.mobile.ui.music.MusicLibraryActivity"
-            android:exported="false"
-            android:launchMode="singleTop"
             android:screenOrientation="unspecified"
             android:theme="@style/Theme.NewTube" />
 
