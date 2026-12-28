@@ -14,10 +14,10 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="#17181D"
+    app:cardBackgroundColor="#C51D2530"
     app:cardCornerRadius="26dp"
     app:cardElevation="0dp"
-    app:strokeColor="#24FFFFFF"
+    app:strokeColor="#45FFFFFF"
     app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
