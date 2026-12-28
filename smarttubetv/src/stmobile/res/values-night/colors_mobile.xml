@@ -4,6 +4,10 @@
          setting, moved here from values/ (which now holds the light ones). Only the colours that
          differ between the themes are listed; see values/colors_mobile.xml for what they're for. -->
     <color name="mobile_color_cast_active">#4FC3F7</color>
+    <color name="mobile_glass_start">#D93B4658</color>
+    <color name="mobile_glass_end">#C5222B39</color>
+    <color name="mobile_glass_stroke">#55FFFFFF</color>
+    <color name="mobile_glass_card">#C51D2530</color>
     <color name="mobile_color_background">#0B0B0D</color>
     <color name="mobile_color_surface">#19191D</color>
     <color name="mobile_color_on_surface">#FFFFFF</color>
