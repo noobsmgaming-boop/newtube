@@ -145,7 +145,7 @@
                      down in the gear's bottom sheet (openPlayerMenu). -->
                 <LinearLayout
                     android:id="@+id/mobile_player_options"
-                    android:background="@drawable/bg_convx_glass_pill"
+                    android:background="@drawable/bg_convx_glass_surface"
                     android:paddingHorizontal="4dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -199,7 +199,7 @@
                      (manual skip; auto-advance already works via the controllers). -->
                 <LinearLayout
                     android:id="@+id/mobile_player_transport"
-                    android:background="@drawable/bg_convx_glass_pill"
+                    android:background="@drawable/bg_convx_glass_surface"
                     android:paddingHorizontal="10dp"
                     android:paddingVertical="4dp"
                     android:layout_width="wrap_content"
