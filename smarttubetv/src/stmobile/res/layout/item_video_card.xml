@@ -113,7 +113,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_convx_glass_pill"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/mobile_player_more"
             android:padding="11dp"
             android:src="@drawable/ic_mobile_more_vert"
