@@ -673,11 +673,11 @@
                 <LinearLayout
                     android:id="@+id/mobile_watch_meta_row"
                     android:background="@drawable/bg_convx_glass_surface"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_marginHorizontal="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="0dp"
-                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingHorizontal="@dimen/mobile_watch_content_padding"
