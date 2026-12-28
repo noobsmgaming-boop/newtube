@@ -16,9 +16,11 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/mobile_color_card"
-    app:cardCornerRadius="18dp"
-    app:cardElevation="2dp">
+    app:cardBackgroundColor="#C91B1E26"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="5dp"
+    app:strokeColor="#2EFFFFFF"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -31,7 +33,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:cardBackgroundColor="@color/mobile_color_placeholder"
-            app:cardCornerRadius="@dimen/mobile_card_corner_radius"
+            app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
             app:layout_constraintDimensionRatio="16:9"
             app:layout_constraintEnd_toEndOf="parent"
