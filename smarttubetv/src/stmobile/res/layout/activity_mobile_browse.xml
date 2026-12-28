@@ -345,11 +345,21 @@
          absorbed below. Stock M2 wrap_content (56dp row) is the closest the widget allows;
          the view pads itself by the gesture-navigation inset (paddingBottomSystemWindowInsets)
          so the bar paints through to the display edge without squeezing the row. -->
+    <!-- Live backdrop blur sits behind the transparent navigation surface. -->
+    <eightbitlab.com.blurview.BlurView
+        android:id="@+id/mobile_bottom_nav_blur"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="11dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/mobile_bottom_nav"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_convx_glass_surface"
+        android:background="@android:color/transparent"
         android:elevation="12dp"
         app:itemIconSize="24dp"
         app:itemIconTint="@color/mobile_bottom_nav_item"
