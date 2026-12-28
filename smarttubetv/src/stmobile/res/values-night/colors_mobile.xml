@@ -3,11 +3,11 @@
     <!-- NEWTUBE(theme): the dark palette - exactly the values the app shipped before the Theme
          setting, moved here from values/ (which now holds the light ones). Only the colours that
          differ between the themes are listed; see values/colors_mobile.xml for what they're for. -->
-    <color name="mobile_color_cast_active">#4FC3F7</color>
-    <color name="mobile_glass_start">#D93B4658</color>
-    <color name="mobile_glass_end">#C5222B39</color>
-    <color name="mobile_glass_stroke">#55FFFFFF</color>
-    <color name="mobile_glass_card">#C51D2530</color>
+    <color name="mobile_color_cast_active">#C49AFF</color>
+    <color name="mobile_glass_start">#D934244E</color>
+    <color name="mobile_glass_end">#C51B1430</color>
+    <color name="mobile_glass_stroke">#668D63C9</color>
+    <color name="mobile_glass_card">#C5231938</color>
     <color name="mobile_color_background">#0B0B0D</color>
     <color name="mobile_color_surface">#19191D</color>
     <color name="mobile_color_on_surface">#FFFFFF</color>
@@ -15,7 +15,7 @@
     <color name="mobile_color_placeholder">#2A2A2A</color>
     <!-- NEWTUBE(motion): the light that sweeps over skeleton blocks (ShimmerLinearLayout). -->
     <color name="mobile_color_skeleton_highlight">#3D3D3D</color>
-    <color name="mobile_color_link">#4FC3F7</color>
+    <color name="mobile_color_link">#C49AFF</color>
     <color name="mobile_color_divider">#22FFFFFF</color>
     <color name="mobile_color_pill">#26FFFFFF</color>
     <color name="mobile_color_subscribed_button">#333333</color>
