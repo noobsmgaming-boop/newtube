@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Home-grid video card, YouTube-style: a flat (no box, no elevation) cell whose thumbnail is
-  clipped to rounded corners by the inner MaterialCardView, with title/channel text sitting
-  directly on the window background. The outer card is only the click/ripple container.
--->
+<!-- Convx-inspired editorial video tile. Existing view IDs are preserved for the adapter. -->
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,30 +8,30 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="0dp"
-    android:layout_marginTop="8dp"
+    android:layout_marginTop="10dp"
     android:layout_marginBottom="18dp"
     android:checkable="false"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@android:color/transparent"
-    app:cardCornerRadius="18dp"
+    app:cardBackgroundColor="#17181D"
+    app:cardCornerRadius="26dp"
     app:cardElevation="0dp"
-    app:strokeColor="@android:color/transparent"
-    app:strokeWidth="0dp">
+    app:strokeColor="#24FFFFFF"
+    app:strokeWidth="1dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:paddingBottom="14dp">
 
-        <!-- MaterialCardView (a FrameLayout) clips the thumbnail + badge + progress to rounded
-             corners; the watched-progress bar stays inside the rounded shape like YouTube. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/video_thumbnail_frame"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:cardBackgroundColor="@color/mobile_color_placeholder"
-            app:cardCornerRadius="18dp"
+            android:layout_margin="7dp"
+            app:cardBackgroundColor="#25262C"
+            app:cardCornerRadius="21dp"
             app:cardElevation="0dp"
             app:layout_constraintDimensionRatio="16:9"
             app:layout_constraintEnd_toEndOf="parent"
@@ -54,10 +50,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
-                android:layout_margin="6dp"
+                android:layout_margin="9dp"
                 android:background="@drawable/bg_video_badge"
-                android:paddingHorizontal="5dp"
-                android:paddingVertical="2dp"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="4dp"
                 android:textColor="@android:color/white"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -71,82 +67,74 @@
                 android:layout_height="3dp"
                 android:layout_gravity="bottom"
                 android:max="100"
-                android:progressBackgroundTint="@color/mobile_color_progress_track"
-                android:progressTint="@color/mobile_color_progress"
+                android:progressBackgroundTint="#66FFFFFF"
+                android:progressTint="#F4F4F5"
                 android:visibility="gone"
                 tools:progress="40"
                 tools:visibility="visible" />
-
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- NEWTUBE(feed-avatars): the channel's avatar, on Home and Subscriptions (the adapter
-             shows it there). Tapping it opens the channel; the rest of the card still plays.
-             YouTube's size: 36 dp, 12 dp from the screen edge, 12 dp before the title. Centred on
-             the text beside it (owner, 2026-10-20), however many lines the title takes. -->
         <ImageView
             android:id="@+id/video_channel_avatar"
-            android:layout_width="@dimen/mobile_card_avatar_size"
-            android:layout_height="@dimen/mobile_card_avatar_size"
-            android:layout_marginStart="4dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_card_avatar_placeholder"
             android:scaleType="centerCrop"
             android:src="@drawable/bg_card_avatar_placeholder"
             android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/video_meta"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/video_title"
+            app:layout_constraintTop_toBottomOf="@id/video_thumbnail_frame"
             tools:visibility="visible" />
 
         <TextView
             android:id="@+id/video_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="4dp"
+            android:layout_marginStart="13dp"
+            android:layout_marginTop="13dp"
+            android:layout_marginEnd="2dp"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="sans-serif"
+            android:fontWeight="700"
             android:lineSpacingExtra="2sp"
             android:maxLines="2"
-            android:textColor="@color/mobile_color_on_surface"
-            android:textSize="15sp"
+            android:textColor="#F5F5F7"
+            android:textSize="16sp"
             app:layout_constraintEnd_toStartOf="@+id/video_overflow"
             app:layout_constraintStart_toEndOf="@id/video_channel_avatar"
             app:layout_constraintTop_toBottomOf="@id/video_thumbnail_frame"
-            app:layout_goneMarginStart="4dp"
+            app:layout_goneMarginStart="15dp"
             tools:text="A great video title that may wrap to two lines" />
 
-        <!-- Overflow = same context menu as card long-press (VideoMenuPresenter: Not interested,
-             Open channel, playlists, ...). Low-contrast so full-width cards stay calm. -->
         <ImageButton
             android:id="@+id/video_overflow"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_convx_glass_pill"
             android:contentDescription="@string/mobile_player_more"
-            android:padding="12dp"
+            android:padding="11dp"
             android:src="@drawable/ic_mobile_more_vert"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/video_thumbnail_frame" />
 
-        <!-- One quiet meta line: "Channel · 1.2M views · 3 weeks ago" (falls back to channel). -->
         <TextView
             android:id="@+id/video_meta"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:layout_marginEnd="4dp"
-            android:layout_marginBottom="2dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="10dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/mobile_color_on_surface_secondary"
+            android:textColor="#A1A1AA"
             android:textSize="12sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/video_overflow"
             app:layout_constraintStart_toStartOf="@id/video_title"
             app:layout_constraintTop_toBottomOf="@id/video_title"
-            tools:text="Channel name · 1.2M views · 3 weeks ago" />
+            tools:text="Channel name  ·  1.2M views  ·  3 weeks ago" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </com.google.android.material.card.MaterialCardView>
