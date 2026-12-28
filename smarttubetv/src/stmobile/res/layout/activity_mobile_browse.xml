@@ -163,7 +163,7 @@
         android:id="@+id/mobile_you_panel"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@drawable/bg_convx_glass_surface"
+        android:background="@color/mobile_color_background"
         android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
         app:layout_constraintEnd_toEndOf="parent"
