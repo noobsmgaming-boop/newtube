@@ -382,6 +382,9 @@ dependencies {
     // Harmless for the TV flavors, which never reference it.
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
 
+    // Touch UI (stmobile flavor): real-time backdrop blur for Convx-style glass surfaces.
+    stmobileImplementation 'com.github.Dimezis:BlurView:version-2.0.6'
+
     // Touch UI (stmobile flavor): spring physics for the magnetic drags (ui/common/MagneticDrag).
     // Material already brings this exact version in; named here because we call it directly.
     implementation 'androidx.dynamicanimation:dynamicanimation:1.1.0'
