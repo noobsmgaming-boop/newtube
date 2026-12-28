@@ -21,7 +21,7 @@
     android:id="@+id/mobile_search_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#090A0D"
+    android:background="?attr/newtubeColorBackground"
     android:orientation="vertical">
 
     <LinearLayout
