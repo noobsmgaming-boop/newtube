@@ -28,6 +28,8 @@
         android:id="@+id/mobile_search_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/mobile_title_bar_height"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="8dp"
         android:background="@drawable/bg_convx_glass_surface"
         android:elevation="8dp"
         android:gravity="center_vertical"
