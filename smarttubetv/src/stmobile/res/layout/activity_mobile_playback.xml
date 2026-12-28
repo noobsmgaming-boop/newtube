@@ -145,6 +145,8 @@
                      down in the gear's bottom sheet (openPlayerMenu). -->
                 <LinearLayout
                     android:id="@+id/mobile_player_options"
+                    android:background="@drawable/bg_convx_glass_pill"
+                    android:paddingHorizontal="4dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top|end"
@@ -197,6 +199,9 @@
                      (manual skip; auto-advance already works via the controllers). -->
                 <LinearLayout
                     android:id="@+id/mobile_player_transport"
+                    android:background="@drawable/bg_convx_glass_pill"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -244,6 +249,8 @@
                      the bar's touch band (applyControlsInsets adds the fullscreen lift). -->
                 <LinearLayout
                     android:id="@+id/mobile_player_bottom_row"
+                    android:background="@drawable/bg_convx_glass_surface"
+                    android:layout_marginHorizontal="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom"
@@ -665,6 +672,8 @@
                 <!-- views + date + expand-description affordance -->
                 <LinearLayout
                     android:id="@+id/mobile_watch_meta_row"
+                    android:background="@drawable/bg_convx_glass_surface"
+                    android:layout_marginHorizontal="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="0dp"
