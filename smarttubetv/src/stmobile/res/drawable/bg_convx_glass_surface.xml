@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Convx-inspired translucent glass surface for native Android Views. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <gradient android:angle="270" android:startColor="#D9272B35" android:centerColor="#C51B1F28" android:endColor="#D91A1D25" />
+    <gradient android:angle="270" android:startColor="#D92B3442" android:centerColor="#C51F2733" android:endColor="#D91A202B" />
     <corners android:radius="24dp" />
-    <stroke android:width="1dp" android:color="#38FFFFFF" />
+    <stroke android:width="1dp" android:color="#55FFFFFF" />
 </shape>
